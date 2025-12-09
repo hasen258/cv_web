@@ -1,0 +1,12 @@
+<section class="py-20 px-4 bg-slate-900/50">
+    <h2
+        class="text-4xl font-bold text-center mb-16 text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500">
+        Latest Thoughts</h2>
+    <div class="flex overflow-x-auto gap-8 pb-8 px-4 snap-x snap-mandatory scrollbar-hide">
+        @for (blog of blogs; track blog.title) {
+        <div class="min-w-[350px] snap-center">
+            <app-blog-card [blog]="blog" class="h-full block"></app-blog-card>
+        </div>
+        }
+    </div>
+</section>
