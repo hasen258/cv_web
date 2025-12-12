@@ -4,10 +4,26 @@
   </section>
 
   <section id="blogs">
+    @defer (on viewport) {
     <app-blog></app-blog>
+    } @loading (minimum 1s) {
+    <div class="h-[500px] flex items-center justify-center">
+      <app-loading-spinner></app-loading-spinner>
+    </div>
+    } @placeholder {
+    <div class="h-[500px] w-full"></div>
+    }
   </section>
 
   <section id="projects">
+    @defer (on viewport) {
     <app-project></app-project>
+    } @loading (minimum 1s) {
+    <div class="h-[500px] flex items-center justify-center">
+      <app-loading-spinner></app-loading-spinner>
+    </div>
+    } @placeholder {
+    <div class="h-[500px] w-full"></div>
+    }
   </section>
 </main>

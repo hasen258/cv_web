@@ -1,6 +1,6 @@
-<mat-card
-    class="!bg-slate-800 !text-gray-100 h-full !rounded-xl overflow-hidden hover:shadow-2xl transition duration-300 !border !border-slate-700 group hover:-translate-y-2">
-    <img mat-card-image [src]="blog.image" [alt]="blog.title"
+<mat-card (click)="showDetails.emit(blog)"
+    class="!bg-slate-800 !text-gray-100 h-full !rounded-xl overflow-hidden hover:shadow-2xl transition duration-300 !border !border-slate-700 group hover:-translate-y-2 cursor-pointer">
+    <img mat-card-image [src]="blog.image" [alt]="blog.title" loading="lazy"
         class="h-48 object-cover transition duration-300 group-hover:scale-105">
     <mat-card-content class="p-6">
         <h3 class="text-xl font-bold mb-3 text-teal-300 group-hover:text-teal-200 transition">{{blog.title}}</h3>

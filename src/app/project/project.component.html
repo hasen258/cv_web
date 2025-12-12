@@ -5,7 +5,8 @@
     <div class="flex overflow-x-auto gap-8 pb-8 px-4 snap-x snap-mandatory scrollbar-hide">
         @for (project of projects; track project.title) {
         <div class="min-w-[350px] snap-center">
-            <app-project-card [project]="project" class="h-full block"></app-project-card>
+            <app-project-card [project]="project" (showDetails)="openProjectDetails($event)"
+                class="h-full block"></app-project-card>
         </div>
         }
     </div>

@@ -1,13 +1,13 @@
-<mat-card
-    class="!bg-slate-800 !text-gray-100 h-full !rounded-xl overflow-hidden hover:shadow-2xl transition duration-300 !border !border-slate-700 group hover:-translate-y-2">
-    <img mat-card-image [src]="project.image" [alt]="project.title"
+<mat-card (click)="showDetails.emit(project)"
+    class="!bg-slate-800 !text-gray-100 h-full !rounded-xl overflow-hidden hover:shadow-2xl transition duration-300 !border !border-slate-700 group hover:-translate-y-2 cursor-pointer">
+    <img mat-card-image [src]="project.image" [alt]="project.title" loading="lazy"
         class="h-48 object-cover transition duration-300 group-hover:scale-105">
     <mat-card-content class="p-6">
         <h3 class="text-xl font-bold mb-3 text-teal-300 group-hover:text-teal-200 transition">{{project.title}}</h3>
         <p class="text-gray-400 text-sm mb-4 leading-relaxed">{{project.description}}</p>
         <mat-chip-set>
             @for (tag of project.tags; track tag) {
-            <mat-chip class="!bg-slate-700 !text-teal-200 !text-xs">{{tag}}</mat-chip>
+            <mat-chip class="!bg-slate-700 !text-black !text-xs">{{tag}}</mat-chip>
             }
         </mat-chip-set>
     </mat-card-content>

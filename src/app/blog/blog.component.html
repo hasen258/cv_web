@@ -5,7 +5,7 @@
     <div class="flex overflow-x-auto gap-8 pb-8 px-4 snap-x snap-mandatory scrollbar-hide">
         @for (blog of blogs; track blog.title) {
         <div class="min-w-[350px] snap-center">
-            <app-blog-card [blog]="blog" class="h-full block"></app-blog-card>
+            <app-blog-card [blog]="blog" (showDetails)="openBlogDetails($event)" class="h-full block"></app-blog-card>
         </div>
         }
     </div>

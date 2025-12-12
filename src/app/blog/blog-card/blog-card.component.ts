@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -11,4 +11,5 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class BlogCardComponent {
   @Input() blog: any;
+  @Output() showDetails = new EventEmitter<any>();
 }
