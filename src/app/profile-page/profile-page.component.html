@@ -3,9 +3,10 @@
     <app-introduction></app-introduction>
   </section>
 
+  @if (blogs.length > 0) {
   <section id="blogs">
     @defer (on viewport) {
-    <app-blog></app-blog>
+    <app-blog [blogs]="blogs"></app-blog>
     } @loading (minimum 1s) {
     <div class="h-[500px] flex items-center justify-center">
       <app-loading-spinner></app-loading-spinner>
@@ -14,10 +15,12 @@
     <div class="h-[500px] w-full"></div>
     }
   </section>
+  }
 
+  @if (projects.length > 0) {
   <section id="projects">
     @defer (on viewport) {
-    <app-project></app-project>
+    <app-project [projects]="projects"></app-project>
     } @loading (minimum 1s) {
     <div class="h-[500px] flex items-center justify-center">
       <app-loading-spinner></app-loading-spinner>
@@ -26,4 +29,5 @@
     <div class="h-[500px] w-full"></div>
     }
   </section>
+  }
 </main>

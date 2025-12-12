@@ -1,5 +1,6 @@
-import { Component, Injector } from '@angular/core';
+import { Component, Injector, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
 import { BlogCardComponent } from './blog-card/blog-card.component';
 import { Overlay, OverlayModule, OverlayRef } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
@@ -13,25 +14,16 @@ import { DetailsComponent } from '../shared/details/details.component';
   templateUrl: './blog.component.html',
   styleUrl: './blog.component.scss'
 })
-export class BlogComponent {
-  blogs = [
-    { title: 'The Future of Angular', summary: 'Deep dive into signals and standalone components.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Angular+Future', link: '#' },
-    { title: 'Mastering Tailwind CSS', summary: 'Utility-first CSS strategies for scalable apps.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Tailwind+Mastery', link: '#' },
-    { title: 'Mastering Tailwind CSS', summary: 'Utility-first CSS strategies for scalable apps.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Tailwind+Mastery', link: '#' },
-    { title: 'Mastering Tailwind CSS', summary: 'Utility-first CSS strategies for scalable apps.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Tailwind+Mastery', link: '#' },
-    { title: 'Mastering Tailwind CSS', summary: 'Utility-first CSS strategies for scalable apps.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Tailwind+Mastery', link: '#' },
-    { title: 'Mastering Tailwind CSS', summary: 'Utility-first CSS strategies for scalable apps.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Tailwind+Mastery', link: '#' },
-    { title: 'Mastering Tailwind CSS', summary: 'Utility-first CSS strategies for scalable apps.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Tailwind+Mastery', link: '#' },
-    { title: 'Mastering Tailwind CSS', summary: 'Utility-first CSS strategies for scalable apps.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Tailwind+Mastery', link: '#' },
-    { title: 'Mastering Tailwind CSS', summary: 'Utility-first CSS strategies for scalable apps.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Tailwind+Mastery', link: '#' },
-    { title: 'Web Performance', summary: 'Optimizing load times and runtime performance.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Performance', link: '#' },
-    
-    { title: 'Web Performance', summary: 'Optimizing load times and runtime performance.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Performance', link: '#' },
-    { title: 'Web Performance', summary: 'Optimizing load times and runtime performance.', image: 'https://placehold.co/600x400/1e293b/64ffda?text=Performance', link: '#' }
+export class BlogComponent implements OnInit {
+  @Input() blogs: any[] = [];
 
-  ];
+  constructor(
+    private overlay: Overlay,
+    private injector: Injector
+  ) { }
 
-  constructor(private overlay: Overlay, private injector: Injector) { }
+  ngOnInit() {
+  }
 
   openBlogDetails(blog: any) {
     const overlayRef = this.overlay.create({
